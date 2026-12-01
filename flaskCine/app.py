@@ -193,5 +193,18 @@ def ajouter_film():
         message_erreur = "Il y a eu un pb, merci de réessayer."
         return render_template('admin/add_film.html', message=message_erreur, afficher_message=afficher_message)
 
+
+@app.route('/films')
+def films():
+    co = get_db_connection()
+    cursor = co.cursor()
+    sql = "SELECT * FROM film ORDER BY titre ASC;"
+    cursor.execute(sql)
+    films = cursor.fetchall()
+    cursor.close()
+    co.close()
+    return render_template('films.html', films=films)
+
+
 if __name__ == '__main__':
     app.run(debug=True)
