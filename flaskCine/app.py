@@ -1,3 +1,5 @@
+from email import message_from_binary_file
+
 from flask import Flask, jsonify, render_template, redirect, url_for, request
 import pymysql
 import pymysql.cursors
@@ -124,7 +126,7 @@ def film_sans_id():
     return redirect(url_for('index'))
 
 
-@app.route('/form')
+@app.route('/admin/add_film')
 def form():
     co = get_db_connection()
     cursor = co.cursor()
@@ -132,27 +134,64 @@ def form():
     films = cursor.fetchall()
     co.close()
 
-    return render_template('formulaire.html', films=films)
+    afficher_message = False
+
+    return render_template('admin/add_film.html', films=films, afficher_message=afficher_message)
 
 
-@app.route('/ajouter_film', methods=['POST'])
+@app.route('/add_film', methods=['POST'])
 def ajouter_film():
-    titre = request.form.get('titre')
-    langue = request.form.get('langue')
+    titre = request.form.get('titre', "").strip()
+    langue = request.form.get('langue', "").strip()
     duree = request.form.get('duree')
     interdiction = bool(request.form.get('interdiction'))
-    resume = request.form.get('resume')
-    affiche = request.form.get('affiche')
+    resume = request.form.get('resume', "").strip()
+    affiche = request.form.get('affiche', "").strip()
 
-    co = get_db_connection()
-    cursor = co.cursor()
+    LANGUES = ['français', 'anglais']
 
-    sql = "INSERT INTO film (titre, resume, duree, interdit_16_ans, langue, affiche) VALUES (%s, %s, %s, %s, %s, %s);"
-    cursor.execute(sql, (titre, resume, duree, interdiction, langue, affiche))
-    co.commit()
+    erreur = False
+    if not titre or not resume or not affiche:
+         erreur = True
 
-    return render_template('succes_ajout.html', film=titre)
+    if langue not in LANGUES:
+        erreur = True
 
+    if len(resume) >= 600:
+        erreur = True
+
+    if not duree.isdigit():
+        erreur = True
+    else:
+        duree = int(duree)
+        if duree < 1 or duree > 600:
+            erreur = True
+
+    if erreur:
+        afficher_message = True
+        message = "Le formulaire contient des erreurs, merci de vérifier vos information"
+        return render_template('admin/add_film.html', message=message, afficher_message=afficher_message)
+
+    try:
+        co = get_db_connection()
+        cursor = co.cursor()
+        sql = "INSERT INTO film (titre, resume, duree, interdit_16_ans, langue, affiche) VALUES (%s, %s, %s, %s, %s, %s);"
+
+        cursor.execute(sql, (titre, resume, duree, interdiction, langue, affiche))
+        co.commit()
+        afficher_message = True
+
+        if cursor.rowcount > 0:
+            message = f"Le film { titre } a bien été ajouté"
+            return render_template('admin/add_film.html', message=message, afficher_message=afficher_message)
+        else:
+            message_erreur = "Il y a eu un pb, merci de réessayer."
+            return render_template('admin/add_film.html', message=message_erreur, afficher_message=afficher_message)
+
+    except:
+        afficher_message = True
+        message_erreur = "Il y a eu un pb, merci de réessayer."
+        return render_template('admin/add_film.html', message=message_erreur, afficher_message=afficher_message)
 
 if __name__ == '__main__':
     app.run(debug=True)
