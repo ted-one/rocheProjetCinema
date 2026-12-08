@@ -50,4 +50,6 @@ jobs:
           API_TOKEN: ${{ secrets.ALWAYSDATA_API_TOKEN }}
           SITE_ID: ${{ secrets.ALWAYSDATA_SITE_ID }}
         run: |
-          curl --fail --silent --show-error \--request POST \--user "${API_TOKEN} account=tedv:" \"https://alwaysdata.com{SITE_ID}/restart/"
+          curl --fail --silent --show-error \
+          --request POST \--user "${API_TOKEN} account=tedv:" \
+          "https://alwaysdata.com/{SITE_ID}/restart/"
