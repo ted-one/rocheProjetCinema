@@ -1,6 +1,5 @@
 name: Tests du cinema Castor
 
-
 env:
   DB_HOST: ${{ secrets.DB_HOST }}
   DB_NAME: ${{ secrets.DB_NAME }}
@@ -8,57 +7,50 @@ env:
   DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
   DB_PORT: ${{ secrets.DB_PORT }}
 
-
 on:
   push:
     branches:
-     - main
-  jobs:
-    tests:
-      runs-on: ubuntu-latest
+      - main
 
-
+jobs:
+  tests:
+    runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: flaskCine
 
-
     steps:
       - name: Recuperer le code
-              uses: actions/checkout@v6
-
+        uses: actions/checkout@v6
 
       - name: Installer Python
-              uses: actions/setup-python@v6
-              with:
-                python-version: "3.12"
-
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
 
       - name: Installer les dependances
-              run: pip install -r requirements.txt
-
+        run: pip install -r requirements.txt
 
       - name: Executer les tests
-              run: python -m pytest
-
+        run: python -m pytest
 
       - name: Mettre a jour le site sur Alwaysdata
-              uses: appleboy/ssh-action@v1.2.0
-              with:
-                host: ssh-tedv.alwaysdata.net
-                username: tedv
-                key: ${{ secrets.ALWAYSDATA_SSH_KEY }}
-                port: 22
-                script: |
-                  cd /home/tedv/www/rocheProjetCinema/flaskCine
-                  git pull --ff-only origin main
-            
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ssh-tedv.alwaysdata.net
+          username: tedv
+          key: ${{ secrets.ALWAYSDATA_SSH_KEY }}
+          port: 22
+          script: |
+            cd /home/tedv/www/rocheProjetCinema/flaskCine
+            git pull --ff-only origin main
+
       - name: Redemarrer le site Alwaysdata
-              env:
-                API_TOKEN: ${{ secrets.ALWAYSDATA_API_TOKEN }}
-                SITE_ID: ${{ secrets.ALWAYSDATA_SITE_ID }}
-              run: |
-                curl --fail --silent --show-error \
-                --request POST \
-                --user "${API_TOKEN} account=tedv:" \
-                "https://api.alwaysdata.com/v1/site/${SITE_ID}/restart/"
+        env:
+          API_TOKEN: ${{ secrets.ALWAYSDATA_API_TOKEN }}
+          SITE_ID: ${{ secrets.ALWAYSDATA_SITE_ID }}
+        run: |
+          curl --fail --silent --show-error \
+            --request POST \
+            --user "${API_TOKEN} account=tedv:" \
+            "https://api.alwaysdata.com/v1/site/${SITE_ID}/restart/"
