@@ -42,7 +42,7 @@ jobs:
           key: ${{ secrets.ALWAYSDATA_SSH_KEY }}
           port: 22
           script: |
-            cd /home/NOM_DU_COMPTE/CHEMIN_DU_PROJET/flaskCine
+            cd /home/tedv/www/rocheProjetCinema/flaskCine
             git pull --ff-only origin main
 
       - name: Redemarrer le site Alwaysdata
