@@ -37,8 +37,8 @@ jobs:
       - name: Mettre a jour le site sur Alwaysdata
         uses: appleboy/ssh-action@v1.2.0
         with:
-          host: ssh-NOM_DU_COMPTE.alwaysdata.net
-          username: NOM_DU_COMPTE
+          host: ssh-tedv.alwaysdata.net
+          username: tedv
           key: ${{ secrets.ALWAYSDATA_SSH_KEY }}
           port: 22
           script: |
@@ -50,4 +50,4 @@ jobs:
           API_TOKEN: ${{ secrets.ALWAYSDATA_API_TOKEN }}
           SITE_ID: ${{ secrets.ALWAYSDATA_SITE_ID }}
         run: |
-          curl --fail --silent --show-error \--request POST \--user "${API_TOKEN} account=NOM_DU_COMPTE:" \"https://alwaysdata.com{SITE_ID}/restart/"
+          curl --fail --silent --show-error \--request POST \--user "${API_TOKEN} account=tedv:" \"https://alwaysdata.com{SITE_ID}/restart/"
