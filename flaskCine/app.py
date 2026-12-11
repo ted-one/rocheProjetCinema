@@ -1,5 +1,4 @@
-from email import message_from_binary_file
-
+import json
 from flask import Flask, jsonify, render_template, redirect, url_for, request
 import pymysql
 import pymysql.cursors
@@ -100,7 +99,7 @@ def getseances(id_salle):
     cursor.execute(requete_seances, id_salle)
     seances = cursor.fetchall()
     print(seances)
-    return seances
+    return jsonify(seances)
 
 @app.route('/film/<int:id_film>')
 def film(id_film):
