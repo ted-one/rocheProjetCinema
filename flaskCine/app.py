@@ -95,8 +95,8 @@ def getseances(id_salle):
     print(id_salle)
     co = get_db_connection()
     cursor = co.cursor()
-    requete_seances = "SELECT film.titre, seance.horaire, seance.version, film.interdiction FROM seance JOIN film ON film.id = seance.id_film JOIN salle ON seance.id_salle = salle.id WHERE salle.numero_salle = %s AND seance.horaire >= NOW() ORDER BY seance.horaire ASC;"
-    cursor.execute(requete_seances, id_salle)
+    requete_seances = "SELECT film.titre, DATE_FORMAT(seance.horaire, '%%Hh%%i') AS horaire, seance.version, film.interdiction FROM seance JOIN film ON film.id = seance.id_film JOIN salle ON seance.id_salle = salle.id WHERE salle.numero_salle = %s AND seance.horaire >= NOW() ORDER BY seance.horaire ASC;"
+    cursor.execute(requete_seances, (id_salle,))
     seances = cursor.fetchall()
     print(seances)
     return jsonify(seances)
