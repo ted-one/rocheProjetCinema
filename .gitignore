@@ -1,4 +1,4 @@
-.dea
-/flaskCine/.idea
-/flaskCine/config.env
-flaskCine/__pycache__
+.idea/
+**/__pycache__/
+*.py[cod]
+flaskCine/config.env
