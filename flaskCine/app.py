@@ -22,7 +22,7 @@ def home():
     try:
         connection = get_db_connection()
         with connection.cursor() as cursor:
-            cursor.execute("SELECT seance.id, heure_date, id_film, id_salle, film.titre, salle.numero_salle FROM seance JOIN film ON film.id = seance.id_film JOIN salle ON seance.id_salle = salle.id ORDER BY heure_date LIMIT 1 ;")
+            cursor.execute("SELECT seance.id, horaire, id_film, id_salle, film.titre, salle.numero_salle FROM seance JOIN film ON film.id = seance.id_film JOIN salle ON seance.id_salle = salle.id ORDER BY horaire LIMIT 1 ;")
             resultat = cursor.fetchone()
             return jsonify({
                 "statut": "succès",
@@ -43,7 +43,7 @@ def home():
 def index():
     co = get_db_connection()
     cursor = co.cursor()
-    sql_requete = "SELECT seance.id, heure_date, id_film, id_salle, film.titre, salle.numero_salle, film.resume, film.interdit_16_ans, film.affiche FROM seance JOIN film ON film.ID = seance.id_film JOIN salle ON seance.id_salle = salle.ID ORDER BY heure_date LIMIT 3;"
+    sql_requete = "SELECT seance.id, horaire, id_film, id_salle, film.titre, salle.numero_salle, film.resume, film.interdiction, film.affiche FROM seance JOIN film ON film.ID = seance.id_film JOIN salle ON seance.id_salle = salle.ID ORDER BY horaire LIMIT 3;"
     cursor.execute(sql_requete)
     prochaines_seances = cursor.fetchall()
 
@@ -61,7 +61,7 @@ def seance(id_salle):
     print(id_salle)
     co = get_db_connection()
     cursor = co.cursor()
-    requete_seances = "SELECT film.titre, seance.heure_date, seance.version_langue, film.interdit_16_ans FROM seance JOIN film ON film.id = seance.id_film JOIN salle ON seance.id_salle = salle.id WHERE salle.numero_salle = %s AND seance.heure_date >= NOW() ORDER BY seance.heure_date ASC;"
+    requete_seances = "SELECT film.titre, seance.horaire, seance.version, film.interdiction FROM seance JOIN film ON film.id = seance.id_film JOIN salle ON seance.id_salle = salle.id WHERE salle.numero_salle = %s AND seance.horaire >= NOW() ORDER BY seance.horaire ASC;"
     cursor.execute(requete_seances, id_salle)
     seances = cursor.fetchall()
     print(seances)
@@ -80,7 +80,7 @@ def seance_sans_id():
 def seances():
     co = get_db_connection()
     cursor = co.cursor()
-    requete_film = "SELECT * FROM seance JOIN salle ON seance.id_salle=salle.id JOIN film ON seance.id_film=film.id ORDER BY seance.heure_date ASC;"
+    requete_film = "SELECT * FROM seance JOIN salle ON seance.id_salle=salle.id JOIN film ON seance.id_film=film.id ORDER BY seance.horaire ASC;"
     cursor.execute(requete_film)
     info_seances_films = cursor.fetchall()
     sql = "SELECT * FROM film;"
@@ -95,7 +95,7 @@ def getseances(id_salle):
     print(id_salle)
     co = get_db_connection()
     cursor = co.cursor()
-    requete_seances = "SELECT film.titre, seance.heure_date, seance.version_langue, film.interdit_16_ans FROM seance JOIN film ON film.id = seance.id_film JOIN salle ON seance.id_salle = salle.id WHERE salle.numero_salle = %s AND seance.heure_date >= NOW() ORDER BY seance.heure_date ASC;"
+    requete_seances = "SELECT film.titre, seance.horaire, seance.version, film.interdiction FROM seance JOIN film ON film.id = seance.id_film JOIN salle ON seance.id_salle = salle.id WHERE salle.numero_salle = %s AND seance.horaire >= NOW() ORDER BY seance.horaire ASC;"
     cursor.execute(requete_seances, id_salle)
     seances = cursor.fetchall()
     print(seances)
@@ -174,7 +174,7 @@ def ajouter_film():
     try:
         co = get_db_connection()
         cursor = co.cursor()
-        sql = "INSERT INTO film (titre, resume, duree, interdit_16_ans, langue, affiche) VALUES (%s, %s, %s, %s, %s, %s);"
+        sql = "INSERT INTO film (titre, resume, duree, interdiction, langue, affiche) VALUES (%s, %s, %s, %s, %s, %s);"
 
         cursor.execute(sql, (titre, resume, duree, interdiction, langue, affiche))
         co.commit()

@@ -11,7 +11,7 @@
                 <p>{{ film.resume }}</p>
                 <h2>Séances</h2>
                 <ul>
-                    <li>{{ seance.heure_date }}, salles, {{ seance.version_langue }}, <p>{% if film.interdit_16_ans %}<img src="{{ url_for('static', filename="assets/interdiction-moins-de-16-ans.png") }}" style="height: 75px;">{% endif %}</p></li>
+                    <li>{{ seance.horaire }}, salles, {{ seance.version }}, <p>{% if film.interdiction %}<img src="{{ url_for('static', filename="assets/interdiction-moins-de-16-ans.png") }}" style="height: 75px;">{% endif %}</p></li>
                 </ul>
             </div>
             <div class="col-3"><img src="{{ url_for('static', filename="assets/" ~ film.affiche) }}" class="img-fluid affiche-film" alt=""></div>

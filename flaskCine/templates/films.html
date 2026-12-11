@@ -10,7 +10,7 @@
                 <h2>{{ film.titre }}</h2>
                 <p>Durée : {{ film.duree }} min | Langue : {{ film.langue }}</p>
 
-                {% if film.interdit_16_ans %}
+                {% if film.interdiction %}
                     <img src="{{ url_for('static', filename='assets/interdiction-moins-de-16-ans.png') }}" style="height: 50px;" alt="-16 ans">
                 {% endif %}
 

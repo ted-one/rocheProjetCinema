@@ -45,9 +45,9 @@
             <ul>
                 {% for seance in seances %}
                     <li>{{ seance.titre }}</li>
-                    <li>{{ seance.heure_date }}</li>
-                    <li> {{ seance.version_langue }}</li>
-                    <li>{{ seance.interdit_16_ans }}</li>
+                    <li>{{ seance.horaire }}</li>
+                    <li> {{ seance.version }}</li>
+                    <li>{{ seance.interdiction }}</li>
                 {% endfor %}
             </ul>
             <div class="row"><div class="col-12"><a href="/" class="btn btn-primary">Revenir à l'accueil</a></div></div>
